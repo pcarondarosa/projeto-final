@@ -1,0 +1,2 @@
+# Preserva os bytes dos JSONL para comparação com os hashes da fonte.
+*.jsonl -text
