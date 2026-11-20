@@ -1,0 +1,223 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE hotels (
+    hotel_id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    brand TEXT NOT NULL,
+    tier TEXT NOT NULL CHECK (tier IN ('luxury', 'upscale', 'boutique', 'midscale', 'economy')),
+    rooms INTEGER NOT NULL CHECK (rooms > 0),
+    opened_year INTEGER NOT NULL,
+    distance_to_water_km REAL NOT NULL CHECK (distance_to_water_km >= 0),
+    neighbourhood TEXT NOT NULL,
+    comp_set TEXT NOT NULL,
+    positioning_index REAL NOT NULL CHECK (positioning_index > 0),
+    base_rate REAL NOT NULL CHECK (base_rate >= 0),
+    amenities TEXT NOT NULL CHECK (json_valid(amenities) AND json_type(amenities) = 'array'),
+    city TEXT NOT NULL,
+    review_count INTEGER NOT NULL CHECK (review_count >= 0),
+    lifetime_rating REAL NOT NULL CHECK (lifetime_rating BETWEEN 1 AND 5),
+    share_rating_5 REAL NOT NULL CHECK (share_rating_5 BETWEEN 0 AND 1),
+    share_rating_1_2 REAL NOT NULL CHECK (share_rating_1_2 BETWEEN 0 AND 1)
+) STRICT;
+
+CREATE TABLE room_types (
+    room_type_id TEXT PRIMARY KEY,
+    hotel_id TEXT NOT NULL REFERENCES hotels (hotel_id),
+    room_type TEXT NOT NULL,
+    rooms INTEGER NOT NULL CHECK (rooms > 0),
+    max_occupancy INTEGER NOT NULL CHECK (max_occupancy > 0),
+    size_sqm REAL NOT NULL CHECK (size_sqm > 0),
+    rate_premium_pct REAL NOT NULL,
+    bar_rate REAL NOT NULL CHECK (bar_rate >= 0),
+    view TEXT NOT NULL,
+    UNIQUE (hotel_id, room_type)
+) STRICT;
+
+CREATE TABLE weekly_performance (
+    hotel_id TEXT NOT NULL REFERENCES hotels (hotel_id),
+    week_start TEXT NOT NULL CHECK (date(week_start, '+0 days') IS week_start AND strftime('%w', week_start) = '1'),
+    available_rooms INTEGER NOT NULL CHECK (available_rooms > 0),
+    rooms_sold INTEGER NOT NULL CHECK (rooms_sold BETWEEN 0 AND available_rooms),
+    bookings INTEGER NOT NULL CHECK (bookings >= 0),
+    cancellations INTEGER NOT NULL CHECK (cancellations BETWEEN 0 AND bookings),
+    occupancy REAL NOT NULL CHECK (occupancy BETWEEN 0 AND 1),
+    adr REAL NOT NULL CHECK (adr >= 0),
+    revpar REAL NOT NULL CHECK (revpar >= 0),
+    room_revenue REAL NOT NULL CHECK (room_revenue >= 0),
+    ancillary_revenue REAL NOT NULL CHECK (ancillary_revenue >= 0),
+    commission REAL NOT NULL CHECK (commission >= 0),
+    net_revenue REAL NOT NULL,
+    total_revenue REAL NOT NULL CHECK (abs(total_revenue - room_revenue - ancillary_revenue) < 0.011),
+    trevpar REAL NOT NULL,
+    revpor REAL NOT NULL,
+    net_revpar REAL NOT NULL,
+    gross_operating_profit REAL NOT NULL,
+    goppar REAL NOT NULL,
+    cpor REAL NOT NULL,
+    length_of_stay REAL NOT NULL,
+    booking_window_days REAL NOT NULL,
+    cancellation_rate REAL NOT NULL CHECK (cancellation_rate BETWEEN 0 AND 1),
+    comp_set_occupancy REAL NOT NULL CHECK (comp_set_occupancy BETWEEN 0 AND 1),
+    comp_set_adr REAL NOT NULL,
+    comp_set_revpar REAL NOT NULL,
+    rgi REAL NOT NULL CHECK (rgi >= 0),
+    ari REAL NOT NULL,
+    mpi REAL NOT NULL,
+    ancillary_capture REAL NOT NULL CHECK (ancillary_capture BETWEEN 0 AND 1),
+    demand_event TEXT NOT NULL,
+    event_nights INTEGER NOT NULL CHECK (event_nights BETWEEN 0 AND 7),
+    flow_through REAL,
+    review_count INTEGER NOT NULL CHECK (review_count >= 0),
+    mean_rating REAL CHECK (mean_rating BETWEEN 1 AND 5),
+    positive_share REAL CHECK (positive_share BETWEEN 0 AND 1),
+    sentiment_index REAL CHECK (sentiment_index BETWEEN -1 AND 1),
+    response_rate REAL CHECK (response_rate BETWEEN 0 AND 1),
+    CHECK (
+        (mean_rating IS NULL) = (review_count = 0)
+        AND (positive_share IS NULL) = (review_count = 0)
+        AND (sentiment_index IS NULL) = (review_count = 0)
+        AND (response_rate IS NULL) = (review_count = 0)
+    ),
+    PRIMARY KEY (hotel_id, week_start)
+) STRICT;
+
+CREATE TABLE daily_market (
+    hotel_id TEXT NOT NULL,
+    date TEXT NOT NULL CHECK (date(date, '+0 days') IS date),
+    week_start TEXT GENERATED ALWAYS AS (
+        date(date, printf('-%d days', (CAST(strftime('%w', date) AS INTEGER) + 6) % 7))
+    ) STORED NOT NULL,
+    demand_event TEXT NOT NULL,
+    rooms_available INTEGER NOT NULL CHECK (rooms_available > 0),
+    rooms_sold INTEGER NOT NULL CHECK (rooms_sold BETWEEN 0 AND rooms_available),
+    occupancy REAL NOT NULL CHECK (occupancy BETWEEN 0 AND 1),
+    adr REAL NOT NULL CHECK (adr >= 0),
+    room_revenue REAL NOT NULL CHECK (room_revenue >= 0),
+    ancillary_revenue REAL NOT NULL CHECK (ancillary_revenue >= 0),
+    commission REAL NOT NULL CHECK (commission >= 0),
+    net_revenue REAL NOT NULL,
+    gross_operating_profit REAL NOT NULL,
+    bookings INTEGER NOT NULL CHECK (bookings >= 0),
+    cancellations INTEGER NOT NULL CHECK (cancellations BETWEEN 0 AND bookings),
+    cancellation_rate REAL NOT NULL CHECK (cancellation_rate BETWEEN 0 AND 1),
+    booking_window_days REAL NOT NULL,
+    length_of_stay REAL NOT NULL,
+    revpar REAL NOT NULL CHECK (revpar >= 0),
+    trevpar REAL NOT NULL,
+    revpor REAL NOT NULL,
+    net_revpar REAL NOT NULL,
+    goppar REAL NOT NULL,
+    cpor REAL NOT NULL,
+    ancillary_capture REAL NOT NULL CHECK (ancillary_capture BETWEEN 0 AND 1),
+    market_occupancy REAL NOT NULL CHECK (market_occupancy BETWEEN 0 AND 1),
+    market_adr REAL NOT NULL,
+    demand_index REAL NOT NULL,
+    otb_occupancy_index REAL NOT NULL,
+    comp_set_occupancy REAL NOT NULL CHECK (comp_set_occupancy BETWEEN 0 AND 1),
+    comp_set_adr REAL NOT NULL,
+    comp_set_revpar REAL NOT NULL,
+    rgi REAL NOT NULL CHECK (rgi >= 0),
+    ari REAL NOT NULL,
+    mpi REAL NOT NULL,
+    mars_rate REAL NOT NULL CHECK (mars_rate > 0),
+    mars_band_low REAL NOT NULL,
+    mars_band_high REAL NOT NULL,
+    rate_position REAL NOT NULL CHECK (rate_position > 0),
+    rate_gap_pct REAL NOT NULL,
+    rate_action TEXT NOT NULL CHECK (rate_action IN ('raise', 'hold', 'lower')),
+    suggested_rate REAL NOT NULL CHECK (suggested_rate > 0),
+    suggested_change_pct REAL NOT NULL,
+    rate_guardrail TEXT NOT NULL,
+    rate_floor REAL NOT NULL,
+    rate_ceiling REAL NOT NULL,
+    price_elasticity REAL NOT NULL,
+    mars_basis TEXT NOT NULL,
+    mars_confidence REAL NOT NULL CHECK (mars_confidence BETWEEN 0 AND 1),
+    CHECK (mars_band_low <= mars_rate AND mars_rate <= mars_band_high),
+    PRIMARY KEY (hotel_id, date),
+    FOREIGN KEY (hotel_id, week_start) REFERENCES weekly_performance (hotel_id, week_start)
+) STRICT;
+
+CREATE TABLE rate_decisions (
+    decision_id TEXT PRIMARY KEY,
+    hotel_id TEXT NOT NULL,
+    week_start TEXT NOT NULL,
+    next_week_start TEXT GENERATED ALWAYS AS (date(week_start, '+7 days')) STORED NOT NULL,
+    action TEXT NOT NULL CHECK (action IN ('raise', 'hold', 'lower')),
+    current_adr REAL NOT NULL,
+    mars_rate REAL NOT NULL CHECK (mars_rate > 0),
+    rate_position REAL NOT NULL CHECK (rate_position > 0),
+    rate_gap_pct REAL NOT NULL,
+    booking_pace_index REAL NOT NULL,
+    forecast_occupancy REAL NOT NULL,
+    suggested_rate REAL NOT NULL CHECK (suggested_rate > 0),
+    suggested_change_pct REAL NOT NULL,
+    rate_guardrail TEXT NOT NULL,
+    expected_revpar REAL NOT NULL,
+    expected_lift_pct REAL NOT NULL,
+    confidence REAL NOT NULL CHECK (confidence BETWEEN 0 AND 1),
+    rationale TEXT NOT NULL,
+    cancellation_rate REAL NOT NULL CHECK (cancellation_rate BETWEEN 0 AND 1),
+    demand_event TEXT NOT NULL,
+    realised_occupancy REAL NOT NULL CHECK (realised_occupancy BETWEEN 0 AND 1),
+    realised_adr REAL NOT NULL,
+    realised_revpar REAL NOT NULL,
+    realised_uplift_pct REAL NOT NULL,
+    outcome TEXT NOT NULL CHECK (outcome IN ('better', 'in line', 'worse')),
+    UNIQUE (hotel_id, week_start),
+    FOREIGN KEY (hotel_id, week_start) REFERENCES weekly_performance (hotel_id, week_start),
+    FOREIGN KEY (hotel_id, next_week_start) REFERENCES weekly_performance (hotel_id, week_start)
+) STRICT;
+
+CREATE TABLE review_scenarios (
+    scenario_id TEXT PRIMARY KEY,
+    label TEXT NOT NULL,
+    share_of_reviews REAL NOT NULL CHECK (share_of_reviews BETWEEN 0 AND 1),
+    rating_band TEXT NOT NULL,
+    trigger TEXT NOT NULL,
+    expected_sentiment TEXT NOT NULL,
+    recovery_action TEXT NOT NULL
+) STRICT;
+
+CREATE TABLE reviews (
+    review_id TEXT PRIMARY KEY,
+    hotel_id TEXT NOT NULL,
+    review_date TEXT NOT NULL CHECK (date(review_date, '+0 days') IS review_date),
+    stay_date TEXT NOT NULL,
+    week_start TEXT NOT NULL,
+    scenario_id TEXT NOT NULL REFERENCES review_scenarios (scenario_id),
+    rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    title TEXT NOT NULL,
+    text TEXT NOT NULL,
+    channel TEXT NOT NULL,
+    segment TEXT NOT NULL,
+    nights INTEGER NOT NULL CHECK (nights > 0),
+    room_type TEXT NOT NULL,
+    verified_stay INTEGER NOT NULL CHECK (verified_stay IN (0, 1)),
+    cleanliness INTEGER NOT NULL CHECK (cleanliness BETWEEN 1 AND 5),
+    comfort INTEGER NOT NULL CHECK (comfort BETWEEN 1 AND 5),
+    service_score INTEGER NOT NULL CHECK (service_score BETWEEN 1 AND 5),
+    location_score INTEGER NOT NULL CHECK (location_score BETWEEN 1 AND 5),
+    value_score INTEGER NOT NULL CHECK (value_score BETWEEN 1 AND 5),
+    sleep_quality INTEGER NOT NULL CHECK (sleep_quality BETWEEN 1 AND 5),
+    would_return INTEGER NOT NULL CHECK (would_return IN (0, 1)),
+    sentiment TEXT NOT NULL,
+    sentiment_score REAL NOT NULL CHECK (sentiment_score BETWEEN -1 AND 1),
+    lexicon_version TEXT NOT NULL,
+    response_text TEXT,
+    response_hours INTEGER CHECK (response_hours >= 0),
+    CHECK (review_date >= stay_date),
+    CHECK (stay_date BETWEEN week_start AND date(week_start, '+6 days')),
+    CHECK ((response_hours IS NULL) = (response_text IS NULL)),
+    CHECK (response_text IS NULL OR length(trim(response_text)) > 0),
+    FOREIGN KEY (hotel_id, stay_date) REFERENCES daily_market (hotel_id, date),
+    FOREIGN KEY (hotel_id, week_start) REFERENCES weekly_performance (hotel_id, week_start),
+    FOREIGN KEY (hotel_id, room_type) REFERENCES room_types (hotel_id, room_type)
+) STRICT;
+
+CREATE INDEX daily_market_week ON daily_market (hotel_id, week_start);
+CREATE INDEX rate_decisions_next_week ON rate_decisions (hotel_id, next_week_start);
+CREATE INDEX reviews_stay ON reviews (hotel_id, stay_date);
+CREATE INDEX reviews_week ON reviews (hotel_id, week_start);
+CREATE INDEX reviews_room ON reviews (hotel_id, room_type);
+CREATE INDEX reviews_scenario ON reviews (scenario_id);
