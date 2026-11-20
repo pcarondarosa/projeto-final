@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Port Alder · Hotéis | Projeto Final</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/chart.umd.js"></script>
+  <script defer src="dados.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="#">Port Alder · Hotéis</a>
+    <nav aria-label="Seções do painel"><a href="#visao">Visão geral</a><a href="#registros">Registros</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section class="intro" id="visao">
+      <p class="tag">Projeto final · Dados sintéticos de 2027–2028</p>
+      <h1>Desempenho hoteleiro</h1>
+      <p>Compare os 14 hotéis com seus concorrentes diretos e explore como o RevPAR mudou após as decisões de preço e quais temas concentram as notas baixas.</p>
+    </section>
+    <section aria-labelledby="resumo">
+      <div class="section-head">
+        <h2 id="resumo">Visão geral</h2>
+        <div class="filters">
+          <label>Hotel<select id="hotel"><option value="">Todos os hotéis</option></select></label>
+          <label>Segmento<select id="category"><option value="">Todos os segmentos</option></select></label>
+          <label>Ano<select id="month"><option value="">Todos os anos</option></select></label>
+        </div>
+      </div>
+      <dl class="metrics" aria-live="polite">
+        <div class="card"><dt>Receita total</dt><dd id="revenue"></dd></div>
+        <div class="card"><dt>Ocupação</dt><dd id="sales"></dd></div>
+        <div class="card"><dt>Diária média (ADR)</dt><dd id="average"></dd></div><div class="card"><dt>Receita por quarto disponível (RevPAR)</dt><dd id="revpar"></dd></div>
+      </dl>
+      <p id="notice" role="status" hidden></p>
+      <div class="charts">
+        <article class="card trend"><h3>RevPAR mensal e concorrentes diretos</h3><div class="plot"><canvas id="trend" role="img"></canvas></div></article>
+        <article class="card">
+          <h3>Melhora observada por decisão de preço</h3>
+          <div class="plot"><canvas id="actions" role="img"></canvas></div>
+          <ul class="counts" id="action-counts"></ul>
+          <p class="note">A melhora indica alta do RevPAR acima de 1,5% na semana seguinte. Sazonalidade, eventos e composição dos hotéis podem influenciar a comparação.</p>
+        </article>
+        <article class="card">
+          <h3>Notas das avaliações</h3>
+          <div class="plot"><canvas id="ratings" role="img"></canvas></div>
+          <h4>Temas mais frequentes nas notas 1 e 2</h4>
+          <ul class="counts" id="review-issues"></ul>
+        </article>
+      </div>
+    </section>
+    <section class="card records" id="registros" aria-labelledby="records-title">
+      <div class="section-head"><h2 id="records-title">Desempenho por hotel e mês</h2>
+        <label>Ordenar por<select id="sort"><option value="recent">Mais recentes</option><option value="value">Maior receita</option></select></label>
+      </div>
+      <p class="note">RGI abaixo de 100 indica RevPAR inferior ao dos concorrentes diretos.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de desempenho">
+        <table><thead><tr><th scope="col">Mês</th><th scope="col">Hotel</th><th scope="col">Segmento</th><th scope="col">Receita total</th><th scope="col">RGI</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Fonte: <a href="https://www.kaggle.com/datasets/crissymoon/nice-rooms-hotel-revenue-rate-intelligence">Nice Rooms: Hotel Revenue, MARS and Review Intelligence</a> (2026), v1.0.0, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Dados sintéticos do curso, agregados para o painel. Valores em dólares dos EUA.</footer>
+</body>
+</html>
