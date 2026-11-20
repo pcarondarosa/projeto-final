@@ -43,3 +43,7 @@
 ```
 
 Os filtros ficam antes dos resultados e afetam todos os cartões, gráficos e registros. Em telas estreitas, os cartões ficam em coluna e só a tabela requer rolagem horizontal.
+
+- Para selecionar hotéis para acompanhamento, filtre o período e ordene os registros por menor RGI. Valores abaixo de 100 indicam desempenho inferior ao dos pares na receita por quarto disponível.
+- Para escolher ações de preço que merecem investigação, leia a proporção de melhora com o número de decisões de cada ação. A comparação é observacional.
+- Para priorizar problemas nas avaliações, use a distribuição de notas e a lista dos três temas de maior volume entre notas 1 e 2.

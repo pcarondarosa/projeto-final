@@ -1,5 +1,8 @@
 const byId = (id) => document.getElementById(id);
-const { hotels, performance, decisions, reviews, scenarios } = PORT_ALDER;
+const payload = typeof PORT_ALDER === 'undefined' ? null : PORT_ALDER;
+const { hotels, performance, decisions, reviews, scenarios } = payload ?? {
+  hotels: {}, performance: [], decisions: [], reviews: [], scenarios: {}
+};
 const hotelInput = byId('hotel');
 const tierInput = byId('category');
 const yearInput = byId('month');
@@ -13,6 +16,12 @@ const number = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 const format = (value, formatter) => value === null ? '—' : formatter.format(value);
 const monthLabel = (month) => monthFormat.format(new Date(month + '-01'));
 const total = (rows, field) => rows.reduce((sum, row) => sum + row[field], 0);
+const rgi = (record) => record.peer_cents ? 100 * record.room_cents / record.peer_cents : null;
+const ordering = {
+  recent: (a, b) => b.month.localeCompare(a.month),
+  value: (a, b) => b.revenue_cents - a.revenue_cents,
+  rgi: (a, b) => (rgi(a) ?? Number.MAX_VALUE) - (rgi(b) ?? Number.MAX_VALUE)
+};
 
 function ratio(rows, numerator, denominator) {
   const divisor = total(rows, denominator);
@@ -126,33 +135,35 @@ function render() {
 
   const notice = byId('notice');
   notice.hidden = hasRows && Boolean(window.Chart);
-  notice.textContent = hasRows
-    ? 'Os gráficos não carregaram. Confira se a pasta vendor está junto do painel.'
-    : 'Nenhum registro encontrado para estes filtros.';
+  if (!payload) {
+    notice.textContent = 'Os dados do painel não carregaram. Confira se o arquivo dados.js está junto da página.';
+  } else {
+    notice.textContent = hasRows
+      ? 'Os gráficos não carregaram. Confira se a pasta vendor está junto do painel.'
+      : 'Nenhum registro encontrado para estes filtros.';
+  }
   document.querySelector('.charts').hidden = !window.Chart || !hasRows;
   if (hasRows && window.Chart) renderCharts(filtered, decisions.filter(matches), reviews.filter(matches));
 
-  const sorted = [...filtered].sort(sortInput.value === 'value'
-    ? (a, b) => b.revenue_cents - a.revenue_cents
-    : (a, b) => b.month.localeCompare(a.month));
+  const sorted = [...filtered].sort(ordering[sortInput.value]);
   const rows = byId('rows');
   rows.replaceChildren();
   for (const record of sorted) {
     const row = rows.insertRow();
     const hotel = hotels[record.hotel];
-    const rgi = record.peer_cents ? 100 * record.room_cents / record.peer_cents : null;
     const cells = [monthLabel(record.month), hotel.name, hotel.tier,
-      money.format(record.revenue_cents / 100), format(rgi, number)];
+      money.format(record.revenue_cents / 100), format(rgi(record), number)];
     for (const value of cells) row.insertCell().textContent = value;
   }
   if (!hasRows) {
     const cell = rows.insertRow().insertCell();
     cell.colSpan = 5;
-    cell.textContent = 'Nenhum registro para exibir.';
+    cell.textContent = payload ? 'Nenhum registro para exibir.' : 'Dados indisponíveis.';
   }
 }
 
 for (const input of [hotelInput, tierInput, yearInput, sortInput]) {
+  input.disabled = !payload;
   input.addEventListener('change', render);
 }
 

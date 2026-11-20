@@ -2,6 +2,8 @@
 
 Abra `index.html` no navegador. Os gráficos usam Chart.js 4.4.9, distribuído em `vendor/` com licença MIT. A página lê o resumo em `dados.js` localmente.
 
+Os filtros de hotel, segmento e ano atualizam os quatro indicadores, os três gráficos e os registros. Na tabela, **Menor RGI** traz primeiro os registros mais abaixo da referência de mercado do próprio hotel.
+
 ## Base e reprodução
 
 Use os JSONL da [pasta `dados`](../dados/README.md), copiados do repositório [labeduc/trabalho-final](https://github.com/labeduc/trabalho-final). A fonte é *Nice Rooms: Hotel Revenue, MARS and Review Intelligence* (2026), painel sintético v1.0.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Do diretório raiz, execute:
@@ -18,4 +20,10 @@ O arquivo gerado tem 532.864 bytes. A exportação verifica chaves e referência
 
 O painel soma numeradores e denominadores sob os filtros. Ocupação usa vendidos/disponíveis, ADR usa receita de hospedagem/vendidos e RevPAR usa receita de hospedagem/disponíveis. A série temporal e o RGI usam o RevPAR dos concorrentes fornecido pela base. O intervalo observado começa em 4 de janeiro de 2027 e termina em 31 de dezembro de 2028.
 
-[Wireframe](WIREFRAME.md) · [Notebook de reconciliação](../notebooks/05_validacao_painel.ipynb)
+## Validação
+
+O [notebook de reconciliação](../notebooks/05_validacao_painel.ipynb) compara o arquivo local com o SQLite da etapa 03, chave a chave: 336 agregados de desempenho, 482 de decisões e 5.766 de avaliações. Confere os quatro KPIs com os JSONL no total, por ano, por segmento e num recorte combinado de hotel, segmento e ano. Uma combinação incompatível confirma a seleção vazia.
+
+Para verificar a interface, basta abrir a página pelo arquivo local. A ordenação por RGI deve colocar The Foxglove de novembro de 2027 em primeiro no total. Ao selecionar Alder & Quay Hotel, upscale e 2027, a tabela mostra 12 registros. Trocar o segmento para economy deixa o recorte sem resultado. Os filtros e a área rolável da tabela são acessíveis pelo teclado.
+
+[Wireframe e decisões da diretoria](WIREFRAME.md)
