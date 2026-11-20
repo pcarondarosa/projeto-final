@@ -1,0 +1,25 @@
+digraph PortAlder {
+  graph [rankdir=LR, bgcolor="#f4f7fb", pad=0.4, nodesep=0.48, ranksep=1.0,
+         labelloc=t, labeljust=l, fontname="Arial", fontsize=21,
+         label="Port Alder · Modelo entidade-relacionamento\nPK: chave primária   FK: chave estrangeira   UQ: chave única"];
+  node [shape=box, style="rounded,filled", fillcolor=white, color="#294d74",
+        fontcolor="#11243b", fontname="Arial", fontsize=12, margin="0.21,0.14"];
+  edge [color="#3b6175", fontcolor="#233952", fontname="Arial", fontsize=10, arrowsize=0.7];
+
+  hotels [label="hotels\n1 linha por hotel\nPK hotel_id"];
+  room_types [label="room_types\n1 linha por tipo de quarto do hotel\nPK room_type_id\nFK hotel_id\nUQ (hotel_id, room_type)"];
+  weekly_performance [label="weekly_performance\n1 linha por hotel e semana\nPK (hotel_id, week_start)\nFK hotel_id"];
+  daily_market [label="daily_market\n1 linha por hotel e noite\nPK (hotel_id, date)\nFK (hotel_id, week_start)"];
+  rate_decisions [label="rate_decisions\n1 linha por hotel e semana de decisão\nPK decision_id\nUQ (hotel_id, week_start)\nFK (hotel_id, week_start) · origem\nFK (hotel_id, next_week_start) · desfecho"];
+  review_scenarios [label="review_scenarios\n1 linha por cenário\nPK scenario_id"];
+  reviews [label="reviews\n1 linha por avaliação\nPK review_id\nFK (hotel_id, stay_date) · noite\nFK (hotel_id, week_start) · semana\nFK (hotel_id, room_type) · tipo de quarto\nFK scenario_id"];
+
+  hotels -> room_types [label="1 : 0..N"];
+  hotels -> weekly_performance [label="1 : 0..N"];
+  weekly_performance -> daily_market [label="1 : 0..N"];
+  weekly_performance -> rate_decisions [label="1 : 0..1 em cada papel\norigem e desfecho"];
+  room_types -> reviews [label="1 : 0..N"];
+  weekly_performance -> reviews [label="1 : 0..N"];
+  daily_market -> reviews [label="1 : 0..N"];
+  review_scenarios -> reviews [label="1 : 0..N"];
+}
