@@ -1,0 +1,4 @@
+/.venv/
+/banco/mongita/
+.ipynb_checkpoints/
+__pycache__/
