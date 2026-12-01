@@ -30,9 +30,11 @@ def aggregate(directory):
     scenarios = {row["scenario_id"]: row["label"]
                  for row in unique_rows(directory, "review_scenarios", "scenario_id")}
     monthly = defaultdict(lambda: dict(available=0, sold=0, room_cents=0,
-                                       revenue_cents=0, peer_cents=0))
-    decisions = defaultdict(lambda: dict(count=0, better=0))
+                                       revenue_cents=0, peer_cents=0,
+                                       peer_sold_units=0, peer_adr_cents_weighted=0))
+    decisions = defaultdict(lambda: dict(count=0, better=0, stable=0, worse=0))
     reviews = defaultdict(int)
+    outcomes = {"better": "better", "in line": "stable", "worse": "worse"}
 
     def month_key(row, field):
         hotel = row["hotel_id"]
@@ -49,15 +51,17 @@ def aggregate(directory):
         totals["room_cents"] += room_cents
         totals["revenue_cents"] += room_cents + int(row["ancillary_revenue"] * 100)
         totals["peer_cents"] += int(row["comp_set_revpar"] * 100) * available
+        totals["peer_sold_units"] += int(row["comp_set_occupancy"] * 10_000) * available
+        totals["peer_adr_cents_weighted"] += int(row["comp_set_adr"] * 100) * row["rooms_sold"]
 
     for row in unique_rows(directory, "rate_decisions", "hotel_id", "week_start"):
         action = row["action"]
         outcome = row["outcome"]
-        if action not in {"raise", "hold", "lower"} or outcome not in {"better", "in line", "worse"}:
+        if action not in {"raise", "hold", "lower"} or outcome not in outcomes:
             raise ValueError(f"Ação ou resultado desconhecido: {action}, {outcome}")
         record = decisions[(*month_key(row, "week_start"), action)]
         record["count"] += 1
-        record["better"] += outcome == "better"
+        record[outcomes[outcome]] += 1
 
     for row in unique_rows(directory, "reviews", "review_id"):
         rating, scenario = row["rating"], row["scenario_id"]
@@ -66,6 +70,7 @@ def aggregate(directory):
         reviews[(*month_key(row, "review_date"), rating, scenario)] += 1
 
     return {
+        "version": 2,
         "hotels": hotels,
         "scenarios": scenarios,
         "performance": [dict(hotel=hotel, month=month, **values)

@@ -2,7 +2,7 @@
 
 A pasta contém os sete JSONL, copiados byte a byte da pasta `dados/` do [repositório labeduc/trabalho-final](https://github.com/labeduc/trabalho-final/tree/main/dados). O [dicionário da base](https://github.com/labeduc/trabalho-final/blob/main/dados/README.md) documenta os campos e a simulação.
 
-Para reproduzir a exploração com os arquivos deste repositório, defina a variável de ambiente `PORT_ALDER_DADOS` com o caminho absoluto da pasta `dados/` antes de iniciar o Jupyter. No PowerShell, a partir da raiz, use `$env:PORT_ALDER_DADOS = (Resolve-Path dados).Path`. Se `trabalho-final` estiver ao lado de `projeto-final`, o notebook também encontra essa cópia sem a variável. Abra [01_exploracao.ipynb](../notebooks/01_exploracao.ipynb) e execute todas as células a partir da raiz do projeto ou da pasta `notebooks`. A execução registrada usou Python 3.12.14 e Pandas 3.0.1.
+O notebook [01_exploracao.ipynb](../notebooks/01_exploracao.ipynb) usa estes sete JSONL por padrão. Abra-o no JupyterLab e execute as células em ordem a partir da raiz ou da pasta notebooks. Para testar outra cópia, defina PORT_ALDER_DADOS com o caminho absoluto da pasta antes de abrir o Jupyter. No PowerShell, a partir da raiz, use `$env:PORT_ALDER_DADOS = (Resolve-Path dados).Path`. Consulte o [README principal](../README.md#reproduzir-com-os-dados-da-entrega) para instalar as dependências e conferir os hashes.
 
 ## Atribuição
 

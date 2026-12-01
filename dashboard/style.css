@@ -22,13 +22,15 @@ label { display: grid; gap: 5px; min-width: 0; max-width: 100%; font-size: .875r
 select { appearance: none; padding: 8px 32px 8px 10px; min-height: 40px; border: 1px solid #b8c6d8; border-radius: 8px; color: inherit; font: inherit; background: linear-gradient(45deg, transparent 50%, #445774 50%) calc(100% - 15px) center / 5px 5px no-repeat, linear-gradient(135deg, #445774 50%, transparent 50%) calc(100% - 10px) center / 5px 5px no-repeat, white; }
 .metrics, .charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .metrics { margin-block: 16px 14px; }
-.charts { grid-template-columns: 1.35fr 1fr 1fr; }
+.charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .charts[hidden] { display: none; }
 .card { min-width: 0; background: white; border: 1px solid #dce4ef; border-radius: 14px; padding: 18px; }
 .metrics .card { border-top: 3px solid #197966; }
+#average, #revpar { font-size: clamp(1.2rem, 2.25vw, 1.65rem); }
+#revenue { font-size: clamp(.95rem, 1.7vw, 1.4rem); overflow-wrap: anywhere; }
 dt, footer { color: #4b5c74; font-size: .875rem; }
 dd { margin: 6px 0 0; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 750; letter-spacing: -.04em; }
-.plot { position: relative; height: 205px; margin-top: 16px; overflow: hidden; }
+.plot { position: relative; height: 240px; margin-top: 16px; overflow: hidden; }
 .counts, .note { font-size: .875rem; color: #4b5c74; }
 .counts { margin: 12px 0; padding-inline-start: 20px; }
 h4 { margin: 14px 0 0; font-size: .875rem; }
@@ -38,19 +40,23 @@ h4 { margin: 14px 0 0; font-size: .875rem; }
 table { width: 100%; border-collapse: collapse; white-space: nowrap; }
 th, td { text-align: left; border-bottom: 1px solid #e0e7f0; padding: 10px 12px; font-size: .875rem; }
 th { background: #edf3fa; }
-th:last-child, td:last-child { text-align: right; }
+th:nth-last-child(-n+7), td:nth-last-child(-n+7) { text-align: right; }
 td[colspan] { text-align: left; }
 footer { padding-block: 20px 28px; }
-@media (max-width: 850px) {
-  .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .trend { grid-column: 1 / -1; }
-}
 @media (max-width: 540px) {
   .wrap { width: calc(100% - 24px); }
   .metrics, .charts { grid-template-columns: 1fr; }
-  .metrics .card { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  dd { margin: 0; text-align: right; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric-note { line-height: 1.3; }
 }
 
 @media (min-width: 541px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 851px) { .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1060px) { .metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+button { min-height: 40px; align-self: end; padding: 8px 12px; border: 1px solid #b8c6d8;
+  border-radius: 8px; font: inherit; font-size: .875rem; font-weight: 650; color: inherit; background: #fff; }
+button:enabled { cursor: pointer; }
+button:enabled:hover { background: #edf3fa; }
+.metric-note { font-size: .75rem; color: #4b5c74; font-weight: 500; letter-spacing: 0; }
+.review-head { align-items: end; }
+.review-plot { height: 285px; }
