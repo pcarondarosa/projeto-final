@@ -1,49 +1,47 @@
 # Wireframe do painel
 
-**Público:** diretoria da associação. O painel apoia a escolha de hotéis abaixo dos pares para acompanhamento, de decisões de preço que merecem investigação e de problemas recorrentes nos feedbacks para priorização.
+**Público:** diretoria da associação. O painel apoia a escolha de hotéis abaixo dos pares para acompanhamento, de decisões de preço que merecem investigação e de problemas recorrentes nas avaliações.
 
 ## Desktop
 
 ```text
-┌──────────────────────────────────────────────────────────────────┐
-│ Port Alder                         Visão geral          Registros │
-├──────────────────────────────────────────────────────────────────┤
-│ Desempenho hoteleiro · escopo e período                           │
-├──────────────────────────────────────────────────────────────────┤
-│ Visão geral                      [Hotel] [Segmento] [Ano]        │
-│ [Receita total] [Ocupação] [ADR] [RevPAR]                         │
-│ [RevPAR e pares]   [Melhoras por ação]   [Notas e temas]          │
-│                      contagens             notas baixas          │
-├──────────────────────────────────────────────────────────────────┤
-│ Desempenho por hotel e mês                   [Ordenar por]        │
-│ Mês | Hotel | Segmento | Receita total | RGI                     │
-├──────────────────────────────────────────────────────────────────┤
-│ Fonte, licença e aviso de dados sintéticos                        │
-└──────────────────────────────────────────────────────────────────┘
+Port Alder                         Visão geral       Registros
+Desempenho hoteleiro                                 2027–2028
+
+Visão geral               [Hotel] [Segmento] [Ano] [Limpar filtros]
+[Receita total] [Ocupação] [ADR] [RevPAR] [RGI] [Nota média]
+[RevPAR mensal e pares]               [Mapa ARI × MPI]
+[Melhor, estável e pior por ação]     [Avaliações: notas/cenários]
+                                     [Temas de notas 1–2]
+
+Desempenho dos hotéis                   [Detalhamento] [Ordenar por]
+[Hotel | Segmento | Receita | Ocupação | ADR | RevPAR | RGI | Notas]
+
+Fonte, licença e aviso de dados sintéticos
 ```
 
 ## Celular
 
 ```text
-┌────────────────────────────┐
-│ Port Alder · Navegação     │
-│ Desempenho hoteleiro       │
-│ [Hotel] [Segmento] [Ano]   │
-│ Receita total              │
-│ Ocupação                   │
-│ ADR                        │
-│ RevPAR                     │
-│ [RevPAR e pares]           │
-│ [Melhoras por ação]        │
-│ [Notas e temas]            │
-│ Registros  [Ordenar por]   │
-│ Tabela com rolagem lateral │
-│ Fonte e licença            │
-└────────────────────────────┘
+Port Alder        Navegação
+Desempenho hoteleiro
+[Hotel] [Segmento] [Ano]
+[Limpar filtros]
+[Receita total] [Ocupação]
+[ADR]                [RevPAR]
+[RGI]          [Nota média]
+[RevPAR mensal e pares]
+[Mapa ARI × MPI]
+[Desfechos por ação]
+[Avaliações: notas/cenários]
+[Temas de notas 1–2]
+[Detalhamento] [Ordenar por]
+[Tabela com rolagem lateral]
+Fonte e licença
 ```
 
-Os filtros ficam antes dos resultados e afetam todos os cartões, gráficos e registros. Em telas estreitas, os cartões ficam em coluna e só a tabela requer rolagem horizontal.
+Os filtros ficam antes dos resultados e afetam todos os indicadores, gráficos e registros. Em telas estreitas, os gráficos aparecem um por vez na largura da página e a tabela tem rolagem lateral.
 
-- Para selecionar hotéis para acompanhamento, filtre o período e ordene os registros por menor RGI. Valores abaixo de 100 indicam desempenho inferior ao dos pares na receita por quarto disponível.
-- Para escolher ações de preço que merecem investigação, leia a proporção de melhora com o número de decisões de cada ação. A comparação é observacional.
-- Para priorizar problemas nas avaliações, use a distribuição de notas e a lista dos três temas de maior volume entre notas 1 e 2.
+- Para selecionar hotéis para acompanhamento, filtre o período e ordene por menor RGI. O gráfico de dispersão mostra se o hotel também está abaixo dos pares em ocupação ou diária.
+- Para escolher ações de preço que merecem investigação, leia cada desfecho com o número de decisões da ação. A comparação é observacional.
+- Para priorizar problemas nas avaliações, alterne entre notas e cenários e consulte os três temas de maior volume nas notas 1 e 2.

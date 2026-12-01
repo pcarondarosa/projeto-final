@@ -27,37 +27,66 @@
           <label>Hotel<select id="hotel"><option value="">Todos os hotéis</option></select></label>
           <label>Segmento<select id="category"><option value="">Todos os segmentos</option></select></label>
           <label>Ano<select id="month"><option value="">Todos os anos</option></select></label>
+          <button type="button" id="reset-filters">Limpar filtros</button>
         </div>
       </div>
       <dl class="metrics" aria-live="polite">
         <div class="card"><dt>Receita total</dt><dd id="revenue"></dd></div>
         <div class="card"><dt>Ocupação</dt><dd id="sales"></dd></div>
-        <div class="card"><dt>Diária média (ADR)</dt><dd id="average"></dd></div><div class="card"><dt>Receita por quarto disponível (RevPAR)</dt><dd id="revpar"></dd></div>
+        <div class="card"><dt>Diária média (ADR)</dt><dd id="average"></dd></div>
+        <div class="card"><dt>RevPAR</dt><dd id="revpar"></dd><dd class="metric-note">Receita por quarto disponível</dd></div>
+        <div class="card"><dt>RGI frente aos pares</dt><dd id="rgi"></dd><dd class="metric-note">100 = paridade</dd></div>
+        <div class="card"><dt>Nota média dos hóspedes</dt><dd id="review-score"></dd><dd class="metric-note" id="review-score-note"></dd></div>
       </dl>
       <p id="notice" role="status" hidden></p>
       <div class="charts">
         <article class="card trend"><h3>RevPAR mensal e concorrentes diretos</h3><div class="plot"><canvas id="trend" role="img"></canvas></div></article>
         <article class="card">
-          <h3>Melhora observada por decisão de preço</h3>
-          <div class="plot"><canvas id="actions" role="img"></canvas></div>
-          <ul class="counts" id="action-counts"></ul>
-          <p class="note">A melhora indica alta do RevPAR acima de 1,5% na semana seguinte. Sazonalidade, eventos e composição dos hotéis podem influenciar a comparação.</p>
+          <h3>Posição frente aos concorrentes</h3>
+          <div class="plot"><canvas id="position" role="img"></canvas></div>
+          <p class="note">ARI compara a diária. MPI compara a ocupação. As linhas em 100 indicam paridade com os pares.</p>
         </article>
         <article class="card">
-          <h3>Notas das avaliações</h3>
-          <div class="plot"><canvas id="ratings" role="img"></canvas></div>
+          <h3>Resultado observado por ação de preço</h3>
+          <div class="plot"><canvas id="actions" role="img"></canvas></div>
+          <ul class="counts" id="action-counts"></ul>
+          <p class="note">Estável corresponde à faixa de ±1,5% na variação do RevPAR na semana seguinte. Sazonalidade, eventos e composição dos hotéis podem influenciar a comparação.</p>
+        </article>
+        <article class="card">
+          <div class="section-head review-head">
+            <h3>Avaliações dos hóspedes</h3>
+            <label>Mostrar<select id="review-view">
+              <option value="ratings">Notas</option><option value="scenarios">Cenários</option>
+            </select></label>
+          </div>
+          <div class="plot review-plot"><canvas id="ratings" role="img"></canvas></div>
           <h4>Temas mais frequentes nas notas 1 e 2</h4>
           <ul class="counts" id="review-issues"></ul>
         </article>
       </div>
     </section>
     <section class="card records" id="registros" aria-labelledby="records-title">
-      <div class="section-head"><h2 id="records-title">Desempenho por hotel e mês</h2>
-        <label>Ordenar por<select id="sort"><option value="recent">Mais recentes</option><option value="value">Maior receita</option><option value="rgi">Menor RGI</option></select></label>
+      <div class="section-head">
+        <h2 id="records-title">Desempenho dos hotéis</h2>
+        <div class="filters">
+          <label>Detalhamento<select id="table-view">
+            <option value="hotel">Por hotel</option><option value="monthly">Por hotel e mês</option>
+          </select></label>
+          <label>Ordenar por<select id="sort">
+            <option value="rgi">Menor RGI</option><option value="value">Maior receita</option><option value="recent">Mais recentes</option>
+          </select></label>
+        </div>
       </div>
       <p class="note">RGI abaixo de 100 indica RevPAR inferior ao dos concorrentes diretos.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de desempenho">
-        <table><thead><tr><th scope="col">Mês</th><th scope="col">Hotel</th><th scope="col">Segmento</th><th scope="col">Receita total</th><th scope="col">RGI</th></tr></thead><tbody id="rows"></tbody></table>
+        <table>
+          <thead><tr>
+            <th scope="col" id="month-column" hidden>Mês</th><th scope="col">Hotel</th><th scope="col">Segmento</th>
+            <th scope="col">Receita total</th><th scope="col">Ocupação</th><th scope="col">ADR</th>
+            <th scope="col">RevPAR</th><th scope="col">RGI</th><th scope="col">Nota média</th><th scope="col">Notas 1–2</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
       </div>
     </section>
   </main>
