@@ -1,6 +1,6 @@
 # Plano inicial — Inteligência de Receita para os Hotéis de Port Alder
 
-**Status:** em revisão. A implementação começa após a aprovação do plano.
+**Status:** etapas 01 a 06 integradas na main. A revisão da entrega amplia o painel, acrescenta o bônus de Mongita e inclui material de apresentação e um guia de reprodução.
 
 O projeto vai responder à diretoria da associação como os 14 hotéis se comparam com seus concorrentes diretos, o que foi observado na semana seguinte às decisões de preço e como as avaliações se relacionam com o desempenho financeiro. Os dados são sintéticos e cobrem 2027–2028. Data e formato individual ou em dupla dependem da definição do professor.
 
@@ -81,6 +81,16 @@ Fontes: [enunciado](https://github.com/labeduc/trabalho-final/blob/main/docs/enu
 
 **Aceite:** o README leva a todos os entregáveis, a narrativa coincide com os resultados e o roteiro cabe no tempo. A apresentação à turma ocorre na última aula.
 
+
+## Revisão da entrega
+
+Os PRs 01–07 cobriram o escopo obrigatório do plano inicial. Na revisão, a demonstração do professor serviu de referência para a cobertura das informações. A apresentação do painel usa a estrutura, os textos e a identidade visual de Port Alder.
+
+1. Registrar [os requisitos em CODeF](dashboard/REQUISITOS.md), revisar o wireframe e manter os filtros existentes. Incluir RGI, nota média e participação de notas 1–2, mapa ARI × MPI, os três resultados observados por ação, alternância entre notas e cenários e detalhamento por hotel e por mês. Reconciliar os dados com SQLite e os JSONL e conferir o arquivo local no navegador.
+2. Implementar o bônus com [Mongita](notebooks/06_bonus_mongita.ipynb) em disco. Justificar a estrutura dos documentos, consultar as avaliações e verificar a persistência, a recarga e a equivalência com SQLite.
+3. Vincular o README aos três slides, ao Diário de Campo e ao relatório executivo. Usar o navegador local na demonstração de 3–5 minutos.
+4. Validar a reprodução com os sete arquivos presentes na entrega. Documentar os hashes, a inicialização em Windows, macOS e Linux, a reconstrução do SQLite e a exportação do painel. Entregar pelo repositório ou por ZIP. O professor precisa definir a data, o formato individual ou em dupla e o meio de acesso à entrega.
+
 ## Armadilhas do dataset e como verificar
 
 - **Concorrência por tier.** Comparar preços com o comp-set do próprio hotel e verificar a exclusão do hotel na construção do MARS. Comparações gerais no notebook de estatística vêm acompanhadas de recortes por tier. ARI e MPI usam o comp-set como referência 100. MARS é uma referência de diária, com posição 1 indicando alinhamento.
@@ -98,10 +108,13 @@ projeto-final/
   PLANO.md
   README.md
   dados/                  instruções de obtenção, versão e atribuição CC BY 4.0
-  notebooks/              01_exploracao, 02_estatistica, 03_banco_de_dados, 04_visualizacao
+  notebooks/              exploração, estatística, SQLite, visualização, validação do painel e Mongita
   banco/                  diagrama ER, SQLite e arquivos necessários à reconstrução
   dashboard/              HTML, CSS, JS, dados resumidos e wireframe
   diario_de_campo.md
   relatorio_executivo.pdf
+  requirements.txt
   apresentacao.md
+  apresentacao.pptx
+  apresentacao.pdf
 ```

@@ -40,6 +40,6 @@ A primeira versão abriu como um painel de vendas de uma loja fictícia. A IA ha
 
 **Módulos 02 e 09 — revisar indicadores e cálculos**
 
-Na análise pedida no terceiro prompt, o ADR de um recorte passou a ser calculado como receita de hospedagem total dividida pelo total de quartos vendidos. Fazer uma média simples dos ADRs dá o mesmo peso a noites com volumes de vendas diferentes. A mesma lógica foi aplicada na validação do painel. Os dados exportados guardam os componentes em centavos e as contagens de quartos, assim os indicadores podem ser recalculados após cada filtro.
+Na análise pedida no terceiro prompt, o ADR de um recorte passou a ser calculado como receita de hospedagem total dividida pelo total de quartos vendidos. Fazer uma média simples dos ADRs dá o mesmo peso a noites com volumes de vendas diferentes. A mesma lógica foi aplicada na validação do painel. Os dados exportados guardam os componentes em centavos e as contagens de quartos, assim os indicadores podem ser recalculados após cada filtro. Na revisão, o mesmo cuidado orientou o RGI e os índices do mapa ARI × MPI. Para conferir os pesos e os três desfechos por ação, comparamos os agregados exportados com consultas independentes no SQLite e os indicadores com os JSONL.
 
 [Módulo 10 — Projeto Integrador e Diário de Campo](https://labeduc.github.io/ciencia-de-dados/05_dev_com_ai/modulo10_projeto_integrador/CONTEUDO.html)
